@@ -253,7 +253,14 @@ public sealed class McpProcessHarness : IAsyncDisposable
             .Contains("Release", StringComparer.OrdinalIgnoreCase)
             ? "Release"
             : "Debug";
-        var dll = Path.Combine(root, "src", "NHibernaut.Mcp", "bin", configuration, "net10.0", "nhibernaut-mcp.dll");
+        // The test project and NHibernaut.Mcp share a TFM, so the last folder of the base directory is it.
+        var tfm = new DirectoryInfo(AppContext.BaseDirectory).Name;
+        if (!tfm.StartsWith("net", StringComparison.OrdinalIgnoreCase))
+        {
+            tfm = "net11.0";
+        }
+
+        var dll = Path.Combine(root, "src", "NHibernaut.Mcp", "bin", configuration, tfm, "nhibernaut-mcp.dll");
         if (!File.Exists(dll))
         {
             throw new FileNotFoundException($"Build NHibernaut.Mcp in {configuration} before running MCP smoke tests.", dll);

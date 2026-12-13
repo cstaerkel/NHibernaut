@@ -38,9 +38,10 @@ see the [Desktop app guide](docs/DESKTOP.md).
 
 ## Supported frameworks
 
-- **NHibernaut.Core** and **NHibernaut.Server** target **.NET 10**.
-- **NHibernaut.AspNetCore** (optional) targets **.NET 10**.
-- ORM: NHibernate 5.x (developed/tested against 5.6).
+- **NHibernaut.Core**, **NHibernaut.Server**, **NHibernaut.Client** and **NHibernaut.AspNetCore** (optional)
+  multi-target **net10.0 and net11.0**, so they work on .NET 10 or later.
+- The desktop app, the dashboard service host and the MCP server (`nhibernaut-mcp`) need **.NET 11**.
+- ORM: NHibernate 5.x (developed/tested against 5.7).
 
 ## Quickstart (Tier A — recommended, works in any host)
 
