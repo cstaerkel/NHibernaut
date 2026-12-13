@@ -174,10 +174,11 @@ wait_for_checks:
 #       command: "curl -sf http://localhost:8787/"
 
 # Docker sandbox customization
-# The official .NET SDK image (Debian-based, so godark's apt steps still work)
-# provides the SDK pinned in global.json; no extra toolchain install is needed.
+# The official .NET SDK image (Ubuntu-based, so godark's apt steps still work).
+# Its SDK must satisfy global.json: rollForward latestFeature never crosses a
+# major version, so bump this tag whenever global.json moves to a new major.
 docker:
-  image: mcr.microsoft.com/dotnet/sdk:10.0
+  image: mcr.microsoft.com/dotnet/sdk:11.0
 #   # dockerfile: ""          # custom Dockerfile path (overrides auto-generated)
 #   # mount: ""               # Docker mount configuration
 #   # user: ""                # user to run commands as in container
