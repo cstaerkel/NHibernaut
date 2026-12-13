@@ -23,6 +23,9 @@ test_command: "dotnet test -c Release"    # run by the verify step
 
 # Paths (defaults shown — override to customize)
 # roadmap_path: docs/roadmap/
+# The project's architecture doc is docs/ARCHITECTURE.md. godark's default
+# (docs/architecture.md) differs only in case, which collides on macOS/Windows.
+architecture_doc: docs/ARCHITECTURE.md
 # planning_dir: docs/planning/
 # scenario_dir: tests/scenarios/
 # review_dir: tests/review/
