@@ -38,9 +38,10 @@ see the [Desktop app guide](docs/DESKTOP.md).
 
 ## Supported frameworks
 
-- **NHibernaut.Core** and **NHibernaut.Server** target **.NET 10**.
-- **NHibernaut.AspNetCore** (optional) targets **.NET 10**.
-- ORM: NHibernate 5.x (developed/tested against 5.6).
+- **NHibernaut.Core**, **NHibernaut.Client** and **NHibernaut.Server** target **.NET 10+** (`net10.0` and `net11.0`).
+- **NHibernaut.AspNetCore** (optional) targets **.NET 10+** (`net10.0` and `net11.0`).
+- The apps (**NHibernaut.App**, **NHibernaut.Server.Host**, **NHibernaut.Mcp**) and the samples require **.NET 11**.
+- ORM: NHibernate 5.x (developed/tested against 5.7).
 
 ## Quickstart (Tier A — recommended, works in any host)
 

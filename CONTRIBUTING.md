@@ -7,7 +7,7 @@ option and its default, [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
 
 ## Prerequisites
 
-- **.NET 10 SDK** (the version is pinned in `global.json`).
+- **.NET 11 SDK** (the version is pinned in `global.json`).
 - That's it — tests use an in-memory SQLite database via `Microsoft.Data.Sqlite`, no external services.
 
 ## Build & test
