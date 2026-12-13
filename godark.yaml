@@ -1,0 +1,183 @@
+# godark.yaml — Configuration for godark
+repo: cstaerkel/NHibernaut  # GitHub repository (owner/repo)
+
+# Merge behavior — two-tier config:
+#   feature: controls how feature PRs are merged after both reviewers approve
+#     none     — label PR awaiting-human-review (default, safest)
+#     low_risk — auto-merge small/safe PRs, label others for human review
+#     all      — auto-merge everything
+#   rollup: controls rollup PR behavior (only relevant when base_branch ≠ default_branch)
+#     none   — godark stops after feature PRs; human opens and merges rollup PR
+#     manual — godark opens rollup PR; human reviews and merges
+#     auto   — godark opens and merges rollup PR
+auto_merge:
+  feature: none
+  rollup: none
+
+# Build, test, format, and lint commands (all optional)
+# .NET isn't one of godark's auto-detected runtimes, so these mirror .github/workflows/ci.yml.
+build_command: "dotnet build -c Release"  # run before the verify step
+test_command: "dotnet test -c Release"    # run by the verify step
+# format_command: "" # run during verify step
+# lint_command: ""   # run during verify step
+
+# Paths (defaults shown — override to customize)
+# roadmap_path: docs/roadmap/
+# planning_dir: docs/planning/
+# scenario_dir: tests/scenarios/
+# review_dir: tests/review/
+
+# Prompt templates (override by copying to a custom path)
+prompts:
+  implementer: prompts/implementer.txt
+  implementer_retry: prompts/implementer_retry.txt
+  reviewer: prompts/reviewer.txt
+  quality_reviewer: prompts/quality_reviewer.txt
+  spec_generator: prompts/spec_generator.txt
+  punchlist: prompts/punchlist.txt
+  verify_fix: prompts/verify_fix.txt
+  recon: prompts/recon.txt
+  planner: prompts/planner.txt
+  merge_coordinator: prompts/merge_coordinator.txt
+  reviewer_semiformal: prompts/reviewer_semiformal.txt
+
+# Default branch of the repository (auto-detected from GitHub if omitted)
+# default_branch: main
+
+# Retry behavior
+# max_resume_retries: 2   # after this many retries, switch from session resumption to fresh session
+# max_rebase_attempts: 1  # auto rebase/conflict-fix cycles before labeling needs-human-review (0 = disable)
+
+# Agent timeout (Go duration format: "30m", "1h", etc.)
+# agent_timeout: "30m"
+
+# Model selection (default: sonnet via CLI)
+# Values accept a Claude Code alias (sonnet, opus, haiku, opusplan) or a full
+# model id (claude-opus-4-7, claude-sonnet-4-6-20250929), optionally with a
+# [variant] suffix like opus[1m]. Use full ids to pin exact versions.
+# model: opus
+# model_overrides:
+#   planner: claude-opus-4-7
+#   recon: sonnet
+#   quality_reviewer: sonnet
+#   spec_generator: sonnet
+
+# Review step tuning
+# review:
+#   semiformal: false          # use semiformal reviewer
+#   semiformal_on_retry: false # use semiformal reviewer on retries
+
+# Quality review tuning
+# quality_strictness_decay: true  # diminishing strictness on quality review retries
+
+# Output truncation limits (bytes)
+# truncation:
+#   verify_output: 4096   # max bytes from verify command stdout+stderr
+#   pr_diff: 30000         # max bytes from PR diff embedded in prompts
+
+# Container health judge
+# judge:
+#   enabled: true
+#   default_idle_timeout: 300          # seconds before killing idle agent
+#   default_no_progress_timeout: 0     # seconds with no meaningful progress (0 = disabled)
+#   tool_thrash_threshold: 3           # repeated identical tool calls to trigger kill
+#   tool_thrash_window_secs: 60        # window for tool thrash detection
+#   transport_failure_threshold: 10    # transport errors before killing agent
+#   container_retry_limit: 2           # container restart attempts
+#   # Per-role overrides (optional):
+#   # idle_timeout_by_role:
+#   #   implementer: 600
+#   # no_progress_timeout_by_role:
+#   #   reviewer: 180
+
+# Bounded concurrency (optional)
+# Controls how many issues in a wave run in parallel. Default is 1
+# (serial behavior). Set higher to fan out independent issues across
+# workers; dependent issues still respect topological ordering via
+# wave-barrier dispatch.
+#
+# Mutually exclusive with --integration on the CLI: an integration run
+# (which brings up docker_compose services) requires max_workers=1
+# because compose services are shared, host-side state. Pass
+# --workers N on the CLI to override this value per-run.
+# concurrency:
+#   max_workers: 1
+
+# Customizable prefixes for branch names and GitHub labels (default: "godark")
+# branch_prefix: godark
+# label_prefix: godark
+
+# Custom title for rollup PR (supports {{.BaseBranch}} and {{.DefaultBranch}} templates)
+# rollup_title: ""
+
+# Environment variables passed into the sandbox alongside auth vars
+# sandbox_env:
+#   DATABASE_URL: "postgres://localhost:5432/test"
+
+# Environment variables that must be set before a run starts.
+# Their values are forwarded to the sandbox.
+# required_env:
+#   - DATABASE_URL
+#   - REDIS_URL
+
+# Auth token preference when both ANTHROPIC_API_KEY and CLAUDE_CODE_OAUTH_TOKEN are set
+# auth_preference: oauth   # "oauth" (default) or "api_key"
+
+# Host env var to read the Claude OAuth token from. The value is forwarded into
+# the runner as CLAUDE_CODE_OAUTH_TOKEN regardless of the host name. Use this
+# when org policy prevents setting CLAUDE_CODE_OAUTH_TOKEN directly on the host.
+# oauth_token_env: CLAUDE_CODE_OAUTH_TOKEN
+
+# Watch command polling settings
+# watch:
+#   poll_interval: "60s"
+
+# CI check gating — wait for status checks before merging
+wait_for_checks:
+  timeout: "20m"
+  required:
+    - build-test (ubuntu-latest)
+    - build-test (windows-latest)
+    - build-test (macos-latest)
+#   startup_grace: "60s"   # grace period for checks to appear
+
+# Docker Compose integration (optional)
+# When set, godark can bring up compose services alongside the sandbox
+# for runs invoked with --integration. Concurrent runs (max_workers > 1)
+# skip compose because the services are shared host state and can't be
+# safely partitioned across parallel workers.
+# docker_compose:
+#   file: docker-compose.test.yml     # path to compose file (required)
+#   project_name: ""                  # optional prefix (auto-generated if empty)
+#   services:                         # optional: describe services for agent context
+#     - name: postgres
+#       description: "PostgreSQL 16 test database on port 5432"
+#     - name: redis
+#       description: "Redis 7 cache on port 6379"
+
+# Host services (optional)
+# Declare services running on the host that agents need to know about.
+# godark verifies health checks before processing but does not start/stop them.
+# host_services:
+#   - name: supabase
+#     description: "Supabase local stack (Postgres, Auth, Realtime, Studio)"
+#     health_check:
+#       command: "curl -sf http://localhost:54321/rest/v1/"
+#       timeout: "10s"
+#       retries: 5
+#   - name: wrangler
+#     description: "Cloudflare Workers local dev (R2, KV, DO)"
+#     health_check:
+#       command: "curl -sf http://localhost:8787/"
+
+# Docker sandbox customization
+# The official .NET SDK image (Debian-based, so godark's apt steps still work)
+# provides the SDK pinned in global.json; no extra toolchain install is needed.
+docker:
+  image: mcr.microsoft.com/dotnet/sdk:10.0
+#   # dockerfile: ""          # custom Dockerfile path (overrides auto-generated)
+#   # mount: ""               # Docker mount configuration
+#   # user: ""                # user to run commands as in container
+#   # node_version: "20"      # Node.js major version
+#   # extra_packages: []      # additional apt packages
+#   # install_commands: []    # shell commands run during image build
