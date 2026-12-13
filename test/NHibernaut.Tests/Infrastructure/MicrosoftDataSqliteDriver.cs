@@ -4,7 +4,7 @@ using NHibernate.Driver;
 
 namespace NHibernaut.Tests.Infrastructure;
 
-// NHibernate 5.6.1 ships no Microsoft.Data.Sqlite driver (only SQLite20Driver for
+// NHibernate 5.7.1 ships no Microsoft.Data.Sqlite driver (only SQLite20Driver for
 // System.Data.SQLite). This minimal DriverBase subclass wires NHibernate to
 // Microsoft.Data.Sqlite, whose bundled SQLitePCLRaw native libs work cross-platform
 // (incl. osx-arm64) — the reason we prefer it for the test SessionFactory.

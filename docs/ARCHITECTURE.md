@@ -61,9 +61,9 @@ flowchart LR
 
 | Package | Target | Responsibility |
 |---|---|---|
-| **NHibernaut.Core** | `net10.0` | Capture (connection/command/driver/listeners), model, store, analysis, runtime, Tier B logging baseline. No web dependency. |
-| **NHibernaut.Server** | `net10.0` | Independent `HttpListener` dashboard server + JSON API + SSE + embedded SPA. |
-| **NHibernaut.AspNetCore** | `net10.0` | Optional Tier C: request scoping, `Server-Timing` / `X-NHibernaut-RequestId` headers, mount the dashboard on the host pipeline. |
+| **NHibernaut.Core** | `net10.0;net11.0` | Capture (connection/command/driver/listeners), model, store, analysis, runtime, Tier B logging baseline. No web dependency. |
+| **NHibernaut.Server** | `net10.0;net11.0` | Independent `HttpListener` dashboard server + JSON API + SSE + embedded SPA. |
+| **NHibernaut.AspNetCore** | `net10.0;net11.0` | Optional Tier C: request scoping, `Server-Timing` / `X-NHibernaut-RequestId` headers, mount the dashboard on the host pipeline. |
 
 ### Integration tiers
 

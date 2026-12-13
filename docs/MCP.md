@@ -22,7 +22,7 @@ first, then point the MCP server at that dashboard.
 
 ## Install and run
 
-Install the tool package, then configure your MCP client to run `nhibernaut-mcp` over stdio:
+Install the tool package (it targets **.NET 11**, so the .NET 11 runtime/SDK is required), then configure your MCP client to run `nhibernaut-mcp` over stdio:
 
 ```bash
 dotnet tool install --global NHibernaut.Mcp

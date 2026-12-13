@@ -253,7 +253,7 @@ public sealed class McpProcessHarness : IAsyncDisposable
             .Contains("Release", StringComparer.OrdinalIgnoreCase)
             ? "Release"
             : "Debug";
-        var dll = Path.Combine(root, "src", "NHibernaut.Mcp", "bin", configuration, "net10.0", "nhibernaut-mcp.dll");
+        var dll = Path.Combine(root, "src", "NHibernaut.Mcp", "bin", configuration, "net11.0", "nhibernaut-mcp.dll");
         if (!File.Exists(dll))
         {
             throw new FileNotFoundException($"Build NHibernaut.Mcp in {configuration} before running MCP smoke tests.", dll);

@@ -16,12 +16,12 @@ Layered so **capture has no web dependency** and the dashboard is optional/swapp
 
 | Project | Target | Responsibility |
 |---|---|---|
-| **NHibernaut.Core** | `net10.0` | Capture (provider/driver/command/reader/transaction/listeners), domain model, in-memory store, 11-detector analysis pipeline, runtime hub + options, Tier B logging baseline. No web dependency. |
-| **NHibernaut.Server** | `net10.0` | Self-hosted `HttpListener` dashboard: JSON API + SSE, wire DTOs, transport-agnostic query logic, embedded SPA, remote-ingest forwarder. |
-| **NHibernaut.Server.Host** | `net10.0` | Generic-Host service exe (`NHibernautDashboard`): wraps the server in a `BackgroundService`, runs under Windows SCM / systemd, resolves bind/port/token from env vars. |
-| **NHibernaut.AspNetCore** | `net10.0` | Optional **Tier C**: per-request correlation, `Server-Timing` / `X-NHibernaut-RequestId` headers, dashboard mounted on the host's own pipeline (same `DashboardApi`). |
-| **NHibernaut.Client** | `net10.0` | Reusable client library: `IDashboardClient` abstraction, `HttpDashboardClient` (remote HTTP/SSE), `InProcessDashboardClient` (embedded collector), `DashboardClientFactory`. |
-| **NHibernaut.App** | `net10.0` | Avalonia 12 desktop app (Windows / macOS / Linux): MVVM UI, Generic Host DI composition root, rolling file logger, `LiveFeedService`. See [Desktop app](DESKTOP.md). |
+| **NHibernaut.Core** | `net10.0;net11.0` | Capture (provider/driver/command/reader/transaction/listeners), domain model, in-memory store, 11-detector analysis pipeline, runtime hub + options, Tier B logging baseline. No web dependency. |
+| **NHibernaut.Server** | `net10.0;net11.0` | Self-hosted `HttpListener` dashboard: JSON API + SSE, wire DTOs, transport-agnostic query logic, embedded SPA, remote-ingest forwarder. |
+| **NHibernaut.Server.Host** | `net11.0` | Generic-Host service exe (`NHibernautDashboard`): wraps the server in a `BackgroundService`, runs under Windows SCM / systemd, resolves bind/port/token from env vars. |
+| **NHibernaut.AspNetCore** | `net10.0;net11.0` | Optional **Tier C**: per-request correlation, `Server-Timing` / `X-NHibernaut-RequestId` headers, dashboard mounted on the host's own pipeline (same `DashboardApi`). |
+| **NHibernaut.Client** | `net10.0;net11.0` | Reusable client library: `IDashboardClient` abstraction, `HttpDashboardClient` (remote HTTP/SSE), `InProcessDashboardClient` (embedded collector), `DashboardClientFactory`. |
+| **NHibernaut.App** | `net11.0` | Avalonia 12 desktop app (Windows / macOS / Linux): MVVM UI, Generic Host DI composition root, rolling file logger, `LiveFeedService`. See [Desktop app](DESKTOP.md). |
 | **test/NHibernaut.Tests** | xUnit | Executable spec + regression gate, organized `Mn_*` by milestone (see §6). |
 | **samples/** | exe / web | `Sample.Console` = Tier A self-hosted; `Sample.Web` = Tier C mounted. Runnable wiring demos. |
 

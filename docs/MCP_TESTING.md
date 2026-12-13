@@ -61,7 +61,7 @@ EOF does not arrive before the server has answered. A bare `cat file | server` d
 the stdio transport shuts down with **zero responses**; appending a `sleep` fixes it:
 
 ```bash
-MCP=src/NHibernaut.Mcp/bin/Release/net10.0/nhibernaut-mcp.dll
+MCP=src/NHibernaut.Mcp/bin/Release/net11.0/nhibernaut-mcp.dll
 
 cat > /tmp/req.jsonl <<'EOF'
 {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"cli","version":"1.0.0"}}}
@@ -93,7 +93,7 @@ Run the sample (or any profiled app), then snapshot a handful of session details
 NHibernate sessions with varied alerts (N+1, writes, unbounded):
 
 ```bash
-dotnet samples/NHibernaut.Sample.Console/bin/Release/net10.0/NHibernaut.Sample.Console.dll &   # dashboard @ :5005
+dotnet samples/NHibernaut.Sample.Console/bin/Release/net11.0/NHibernaut.Sample.Console.dll &   # dashboard @ :5005
 mkdir -p /tmp/seed
 for id in $(curl -s "http://127.0.0.1:5005/api/sessions?take=12" \
             | grep -oE '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}'); do
@@ -109,7 +109,7 @@ add anything on its own — the set is now **frozen**:
 
 ```bash
 NHIBERNAUT_BIND=127.0.0.1 NHIBERNAUT_PORT=5006 \
-  dotnet src/NHibernaut.Server.Host/bin/Release/net10.0/nhibernaut-dashboard.dll &
+  dotnet src/NHibernaut.Server.Host/bin/Release/net11.0/nhibernaut-dashboard.dll &
 
 for f in /tmp/seed/*.json; do
   curl -s -o /dev/null -w "%{http_code}\n" -X POST -H "Content-Type: application/json" \
